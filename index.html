@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMR & TDEE Calculator - Fuel Your Strength</title>
+    <meta name="description" content="Calculate your Basal Metabolic Rate and Total Daily Energy Expenditure to fuel your strength and athletic performance. Evidence-based calculations for athletic women over 40.">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="header__title">BMR & TDEE Calculator</h1>
+            <p class="header__subtitle">Fuel Your Strength & Performance</p>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="calculator">
+                <div class="calculator__intro">
+                    <p>Calculate your Basal Metabolic Rate (BMR) and Total Daily Energy Expenditure (TDEE) to understand how much fuel your body needs for optimal performance and recovery.</p>
+                </div>
+
+                <form class="calculator__form" id="calculatorForm">
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <h2 class="form-section__title">Personal Information</h2>
+                            
+                            <div class="input-group">
+                                <label for="gender" class="input-group__label">Gender</label>
+                                <select id="gender" name="gender" class="input-group__select" required>
+                                    <option value="">Select gender</option>
+                                    <option value="female">Female</option>
+                                    <option value="male">Male</option>
+                                </select>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="age" class="input-group__label">Age (years)</label>
+                                <input type="number" id="age" name="age" class="input-group__input" min="10" max="120" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-group__label">Weight</label>
+                                <div class="input-with-toggle">
+                                    <input type="number" id="weight" name="weight" class="input-group__input" step="0.1" required>
+                                    <div class="unit-toggle">
+                                        <button type="button" class="unit-toggle__button active" data-unit="lbs">lbs</button>
+                                        <button type="button" class="unit-toggle__button" data-unit="kg">kg</button>
+                                    </div>
+                                </div>
+                                <div class="input-group__conversion" id="weightConversion"></div>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-group__label">Height</label>
+                                <div class="height-inputs">
+                                    <div class="height-imperial" id="heightImperial">
+                                        <input type="number" id="feet" name="feet" class="input-group__input" min="3" max="8" placeholder="ft">
+                                        <input type="number" id="inches" name="inches" class="input-group__input" min="0" max="11" placeholder="in">
+                                    </div>
+                                    <div class="height-metric" id="heightMetric" style="display: none;">
+                                        <input type="number" id="cm" name="cm" class="input-group__input" min="91" max="244" placeholder="cm">
+                                    </div>
+                                </div>
+                                <div class="unit-toggle">
+                                    <button type="button" class="unit-toggle__button active" data-unit="imperial">ft/in</button>
+                                    <button type="button" class="unit-toggle__button" data-unit="metric">cm</button>
+                                </div>
+                                <div class="input-group__conversion" id="heightConversion"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h2 class="form-section__title">Activity Level</h2>
+                            
+                            <div class="activity-levels">
+                                <div class="activity-option">
+                                    <input type="radio" id="sedentary" name="activity" value="1.2" class="activity-option__radio">
+                                    <label for="sedentary" class="activity-option__label">
+                                        <span class="activity-option__title">Sedentary (1.2)</span>
+                                        <span class="activity-option__desc">Desk job, minimal movement, less than 3,000 steps/day</span>
+                                    </label>
+                                </div>
+
+                                <div class="activity-option">
+                                    <input type="radio" id="lightly" name="activity" value="1.375" class="activity-option__radio">
+                                    <label for="lightly" class="activity-option__label">
+                                        <span class="activity-option__title">Lightly Active (1.375)</span>
+                                        <span class="activity-option__desc">Light exercise 1-3x/week, 3,000-7,500 steps/day</span>
+                                    </label>
+                                </div>
+
+                                <div class="activity-option recommended">
+                                    <input type="radio" id="moderate" name="activity" value="1.55" class="activity-option__radio" checked>
+                                    <label for="moderate" class="activity-option__label">
+                                        <span class="activity-option__title">Moderately Active (1.55) ⭐</span>
+                                        <span class="activity-option__desc">Regular exercise 3-5x/week, strength training, 7,500-10,000 steps/day</span>
+                                    </label>
+                                </div>
+
+                                <div class="activity-option">
+                                    <input type="radio" id="very" name="activity" value="1.725" class="activity-option__radio">
+                                    <label for="very" class="activity-option__label">
+                                        <span class="activity-option__title">Very Active (1.725)</span>
+                                        <span class="activity-option__desc">Hard exercise 6-7x/week, 10,000+ steps/day</span>
+                                    </label>
+                                </div>
+
+                                <div class="activity-option">
+                                    <input type="radio" id="extreme" name="activity" value="1.9" class="activity-option__radio">
+                                    <label for="extreme" class="activity-option__label">
+                                        <span class="activity-option__title">Extremely Active (1.9)</span>
+                                        <span class="activity-option__desc">Elite athlete, 2+ training sessions/day</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calculator__actions">
+                        <button type="submit" class="btn btn--primary">Calculate My Needs</button>
+                    </div>
+                </form>
+
+                <div class="results" id="results" style="display: none;">
+                    <h2 class="results__title">Your Energy Requirements</h2>
+                    <div class="results__values">
+                        <div class="result-card">
+                            <h3 class="result-card__title">BMR (Basal Metabolic Rate)</h3>
+                            <div class="result-card__value" id="bmrValue">0</div>
+                            <div class="result-card__unit">calories/day</div>
+                            <p class="result-card__desc">Energy needed for basic body functions at rest</p>
+                        </div>
+                        <div class="result-card result-card--primary">
+                            <h3 class="result-card__title">TDEE (Total Daily Energy Expenditure)</h3>
+                            <div class="result-card__value" id="tdeeValue">0</div>
+                            <div class="result-card__unit">calories/day</div>
+                            <p class="result-card__desc">Total energy needed including activity</p>
+                        </div>
+                    </div>
+                    
+                    <div class="results__interpretation">
+                        <h3>What This Means for You</h3>
+                        <p>Your TDEE represents the calories you need to maintain your current weight and energy levels. For athletic women focused on strength and performance, this is your starting point for proper fueling.</p>
+                        <p><strong>Remember:</strong> Eating enough is crucial for building muscle, maintaining energy, and supporting recovery. These calculations provide a baseline - your individual needs may vary based on genetics, muscle mass, hormones, and training intensity.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="disclaimer">
+                <h3>Important Disclaimer</h3>
+                <p>These calculations are estimates based on established formulas. Individual metabolic rates vary due to genetics, muscle mass, hormones, medical conditions, and other factors. Consult with qualified nutrition and fitness professionals for personalized guidance. Results are starting points, not absolute requirements.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/calculator.js"></script>
+</body>
+</html>
